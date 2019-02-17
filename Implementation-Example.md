@@ -58,6 +58,22 @@ const Sanitized = ({ html }) => (
   />
 );
 
+const html = `
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis turpis
+    nunc, feugiat nec facilisis ac, pretium non erat.
+    <strong>
+      Pellentesque habitant morbi tristique
+      <a href="#">some link</a>
+      senectus et netus et malesuada fames ac turpis egestas.
+    </strong>
+    <em>
+      Suspendisse a semper magna. Aenean rhoncus eros non quam eleifend,
+      vitae porttitor odio bibendum.
+    </em>
+  </p>
+`;
+
 class ChopLinesExample extends Component {
   state = { isExpanded: false };
 
