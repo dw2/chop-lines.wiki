@@ -1,1 +1,0 @@
-+ [Implementation Example &rsaquo;](https://github.com/dw2/chop-lines/wiki/Implementation-Example)
