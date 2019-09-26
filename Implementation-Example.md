@@ -3,7 +3,7 @@
 ![choplines-responsive](https://user-images.githubusercontent.com/746347/52906636-bdf94a00-3204-11e9-8fb4-03aab71e70b8.gif)
 
 ```jsx
-import React, { Component } from 'react';
+import React, { useState } from 'react';
 import ChopLines from 'chop-lines';
 import styled from 'styled-components';
 import { rem, position } from 'polished';
