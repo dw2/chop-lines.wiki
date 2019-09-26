@@ -28,6 +28,7 @@ const Ellipsis = styled.a`
   background: white;
   font-size: ${rem(12)};
   font-weight: 600;
+  outline: none;
   text-transform: uppercase;
 
   span {
@@ -38,11 +39,14 @@ const Ellipsis = styled.a`
     padding: 0 ${rem(8)};
   }
 
-  &:hover span {
-    color: indigo;
+  :hover,
+  :focus {
+    span {
+      color: indigo;
+    }
   }
 
-  &:before {
+  :before {
     background: linear-gradient(90deg, transparent, white);
     content: '';
     ${position('absolute', 0, '100%', 0, 'auto')};
@@ -74,32 +78,28 @@ const html = `
   </p>
 `;
 
-class ChopLinesExample extends Component {
-  state = { isExpanded: false };
+const ChopLinesExample = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
 
-  render() {
-    const { isExpanded } = this.state;
-
-    return (
-      <Wrapper>
-        {isExpanded ? (
+  return (
+    <Wrapper>
+      {isExpanded ? (
+        <Sanitized html={html} />
+      ) : (
+        <ChopLines
+          lines={3}
+          lineHeight={24}
+          ellipsis={
+            <Ellipsis onClick={() => setIsExpanded(true)}>
+              <span>Read More</span>
+            </Ellipsis>
+          }
+        >
           <Sanitized html={html} />
-        ) : (
-          <ChopLines
-            lines={3}
-            lineHeight={24}
-            ellipsis={
-              <Ellipsis onClick={() => this.setState({ isExpanded: true })}>
-                <span>Read More</span>
-              </Ellipsis>
-            }
-          >
-            <Sanitized html={html} />
-          </ChopLines>
-        )}
-      </Wrapper>
-    );
-  }
+        </ChopLines>
+      )}
+    </Wrapper>
+  );
 }
 
 export default ChopLinesExample;
